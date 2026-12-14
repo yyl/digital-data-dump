@@ -27,9 +27,9 @@ def test_apple_health_activity_breakdown_aggregates_available_measurements(tmp_p
     publisher = Publisher(apple_health_db=db)
     expected = [
         {"activity_type": "run", "workouts": 3, "total_duration_seconds": 2700,
-         "total_calories": 350, "avg_heart_rate": 160, "max_heart_rate": 195},
+         "total_calories": 350, "avg_heart_rate": 160},
         {"activity_type": "cycling", "workouts": 1, "total_duration_seconds": 1800,
-         "total_calories": 300, "avg_heart_rate": 153, "max_heart_rate": None},
+         "total_calories": 300, "avg_heart_rate": 153},
     ]
     assert publisher._get_apple_health_activity_breakdown("2026-04") == expected
     analytics = AppleHealthAnalytics(db)

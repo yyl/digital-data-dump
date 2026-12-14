@@ -384,8 +384,8 @@ categories: ["Summary"]
             "",
             "### Activity Types",
             "",
-            "| Activity Type | Workouts | Total Time | Total Calories | Avg Heart Rate | Max Heart Rate |",
-            "| --- | ---: | ---: | ---: | ---: | ---: |",
+            "| Activity Type | Workouts | Total Time | Total Calories | Avg Heart Rate |",
+            "| --- | ---: | ---: | ---: | ---: |",
         ]
         for activity in activity_breakdown:
             name = self._escape_table_text(activity.get('activity_type') or 'Unknown')
@@ -393,12 +393,10 @@ categories: ["Summary"]
             duration = self._format_activity_time(activity.get('total_duration_seconds'))
             calories = activity.get('total_calories')
             average = activity.get('avg_heart_rate')
-            maximum = activity.get('max_heart_rate')
             calories_display = f"{calories:,.0f} kcal" if calories is not None else "N/A"
             average_display = f"{average:.0f} bpm" if average is not None else "N/A"
-            maximum_display = f"{maximum:.0f} bpm" if maximum is not None else "N/A"
             lines.append(
-                f"| {name} | {count} | {duration} | {calories_display} | {average_display} | {maximum_display} |"
+                f"| {name} | {count} | {duration} | {calories_display} | {average_display} |"
             )
         return "\n".join(lines)
 

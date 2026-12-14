@@ -525,7 +525,7 @@ class Publisher:
             source = "analysis_by_activity" if has_analysis else f"({ACTIVITY_ROLLUP})"
             return [dict(row) for row in conn.execute(f"""
                 SELECT activity_type, workouts, total_duration_seconds, total_calories,
-                       avg_heart_rate, max_heart_rate
+                       avg_heart_rate
                 FROM {source}
                 WHERE year_month = ?
                 ORDER BY workouts DESC, activity_type ASC
